@@ -1,20 +1,17 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-async function connectToDB(){
-    await mongoose.connect(process.env.MONGO_URI)
-    .then(()=>{
-        console.log("server is successfully connected to our database");
-    })
-    .catch(err=>{
-        console.error(err);
-        process.exit(1);
-    }
-    )
+async function connectToDB() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB connected successfully");
+  } catch (err) {
+    console.error("MongoDB Connection Error:", err);
+    process.exit(1);
+  }
 }
 
-mongoose.connection.once("open",()=>{  //Jab bhi mongoose ka connection pehli baar open hota hai, ye fire hota hai
-
-    console.log("Connected to DB", mongoose.connection.name);
+mongoose.connection.once("open", () => {
+  console.log("Connected to DB:", mongoose.connection.name);
 });
 
-module.exports=connectToDB
+module.exports = connectToDB;
