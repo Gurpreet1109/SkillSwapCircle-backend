@@ -20,7 +20,7 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://your-frontend.onrender.com",
+      "https://skill-swap-circle-frontend-9wu1n6788.vercel.app",
     ],
     credentials: true,
   })
